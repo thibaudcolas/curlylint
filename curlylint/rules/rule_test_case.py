@@ -20,7 +20,8 @@ class RulesTestMeta(type):
 
             return test
 
-        fixtures = json.loads(open(tests["fixtures"], "r").read())
+        with open(tests["fixtures"], "r") as data:
+            fixtures = json.loads(data.read())
 
         for item in fixtures:
             test_label = item["label"].lower().replace(" ", "_")
